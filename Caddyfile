@@ -1,0 +1,17 @@
+:80 {
+  root * /srv
+  file_server
+
+  redir /world.zip https://nc.engiqueersconcordia.ca/raw/rW5w9GExrsjHn6k
+
+  @gz path /maps/*/textures.json *.prbm
+  handle @gz {
+    try_files {path}.gz =204
+    header Content-Encoding gzip
+  }
+
+  @204 path */tiles/*
+  handle @204 {
+    try_files {path} =204
+  }
+}
